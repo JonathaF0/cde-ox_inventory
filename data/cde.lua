@@ -31,4 +31,6 @@ return {
 
 	['breathalyzer'] = { label = 'Breathalyzer', weight = 300, stack = false },
 	['drug_swab'] = { label = 'Drug swab', weight = 30 },
+
+	['vehicle_key'] = { label = 'Vehicle key', weight = 10, stack = false, close = true, consume = 0, server = { export = 'cde-core.useVehicleKey' } },
 }
