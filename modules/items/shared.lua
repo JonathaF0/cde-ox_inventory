@@ -117,7 +117,14 @@ end
 
 if shared.framework == 'cde' then
 	for k, v in pairs(lib.load('data.cde') or {}) do
-		if not ItemList[k] then
+		-- `replace` lets a cde.lua item take the place of a stock one: the
+		-- radio, which ox_inventory ships as a plain item that does nothing
+		-- when used. Done here rather than by editing data/items.lua, so every
+		-- other framework keeps the stock radio its own radio scripts use, and
+		-- upstream changes to items.lua still merge cleanly.
+		local replace = v.replace == true
+		v.replace = nil
+		if not ItemList[k] or replace then
 			v.name = k
 			local success, response = pcall(newItem, v)
 
