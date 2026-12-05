@@ -31,4 +31,35 @@ return {
 
 	['breathalyzer'] = { label = 'Breathalyzer', weight = 300, stack = false },
 	['drug_swab'] = { label = 'Drug swab', weight = 30 },
+
+	-- cde-radio's items, as its README defines them. allowArmed: a unit with
+	-- a weapon drawn can still reach for the radio or the pager; without it
+	-- ox_inventory refuses the use. replace: the radio takes the place of
+	-- data/items.lua's stock radio, under cde only (modules/items/shared.lua).
+	['radio'] = {
+		label = 'Radio',
+		weight = 500,
+		stack = false,
+		close = true,
+		allowArmed = true,
+		replace = true,
+		client = { export = 'cde-radio.useRadio', image = 'radio.png' },
+	},
+
+	['pager'] = {
+		label = 'Pager',
+		weight = 150,
+		stack = false,
+		close = true,
+		allowArmed = true,
+		client = { export = 'cde-radio.usePager', image = 'pager.png' },
+	},
+
+	['run_ticket'] = {
+		label = 'Run ticket',
+		weight = 10,
+		stack = false,
+		close = true,
+		client = { export = 'cde-radio.useRunTicket', image = 'run_ticket.png' },
+	},
 }
